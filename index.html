@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 💖</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ffe6eb, #fff5f7, #ffd6e8, #ffe6f2);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 60px;
+            color: #c2185b;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        p {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #6a1b4d;
+            opacity: 0;
+            animation: fadeIn 3s ease forwards;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4d88;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 0, 100, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Background Hearts */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -20px;
+            color: rgba(255, 77, 136, 0.25);
+            animation: rise linear forwards;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* Gallery Section */
+        /* Gallery Section */
+        #gallery {
+            padding: 80px 10%;
+        }
+
+        #gallery,
+        #special-message {
+            display: none;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Initially Faded */
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            opacity: 0.5;
+            /* faded */
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* On Hover → Normal */
+        .card:hover img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            opacity: 0.5;
+            /* Initially faded */
+            transition: 0.4s ease;
+            /* optional zoom */
+        }
+
+        .card.active img {
+            opacity: 1;
+            /* Permanent clear */
+        }
+
+        /* Overlay text */
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            color: white;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        /* Show text on hover */
+        .card:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Special Message Section */
+        #special-message {
+            padding: 100px 10%;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 750px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transform: translateY(40px);
+            opacity: 0;
+            transition: 1s ease;
+        }
+
+        .message-card.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .message-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .message-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-style: italic;
+        }
+
+        .hearts {
+            font-size: 24px;
+            margin-top: 15px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .center-btn {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts-bg"></div>
+    <div class="container">
+        <h1 id="typing"></h1>
+        <p>Today is all about celebrating you and the joy you bring to my life 💖</p>
+        <button onclick="startCelebration()">Click to Start the Celebration 🎉</button>
+    </div>
+
+    <section id="gallery">
+        <div class="gallery-container">
+            <div class="card"><img src="image1.jpeg">
+                <div class="overlay">You're my favorite place to be 💕</div>
+            </div>
+            <div class="card"><img src="image9.jpeg">
+                <div class="overlay">Forever my happiness 😘</div>
+            </div>
+            <div class="card"><img src="image3.jpeg">
+                <div class="overlay">My always & forever ❤️</div>
+            </div>
+            <div class="card"><img src="image4.jpeg">
+                <div class="overlay">Cutest memories 💖</div>
+            </div>
+            <div class="card"><img src="image5.jpeg">
+                <div class="overlay">You + Me = Perfect 💑</div>
+            </div>
+            <div class="card"><img src="image6.jpeg">
+                <div class="overlay">Love you endlessly 💞</div>
+            </div>
+            <div class="card"><img src="image7.jpeg">
+                <div class="overlay">Mine always 💞</div>
+            </div>
+            <div class="card"><img src="image8.jpeg">
+                <div class="overlay">Always there for you 💞</div>
+            </div>
+        </div>
+
+        <div class="center-btn">
+            <button onclick="specialMessage()">Are you ready for the Special Message 💌</button>
+        </div>
+    </section>
+
+    <section id="special-message">
+        <div class="message-card" id="messageCard">
+            <h2>A Special Message for You 💌</h2>
+            <p>Happy Birthday, My Love ❤️🎂
+                27-02-2026… the most beautiful day of my life.
+                Because today is not only the day my girl was born,
+                it’s also the day our love completes two beautiful years together.
+                We fight.
+                We argue.
+                Sometimes I make mistakes and hurt you.
+                And yet… you still choose me. Every single time.
+                Thank you for loving me even when I don’t deserve it.
+                Thank you for staying when it’s hard.
+                Thank you for believing in us.
+                These two years haven’t been perfect —
+                but they’ve been real, passionate, emotional, and full of love.
+                And I don’t want a perfect love…
+                I just want us, forever.
+                I promise to grow.
+                I promise to learn from my mistakes.
+                I promise to love you better each day.
+                You are not just my girlfriend.
+                You are my safe place, my happiness, my future, my everything.
+                On your birthday and on our 2nd anniversary,
+                I want to say this clearly —
+                I want to spend my entire life with you.
+                Not just for today. Not just for two years.
+                But for every year that comes after this.
+                Happy Birthday, my love.
+                Happy 2 years to us.</p>
+
+            <p class="highlight">
+                With you, every moment becomes special and meaningful. I wish you endless happiness, success, and peace
+                today and always. I’m grateful every day that I get to call you mine. 💞
+            </p>
+
+            <div class="hearts">💖 💕 💗</div>
+        </div>
+
+    </section>
+
+    <audio id="music" loop preload="auto">
+        <source src="Yen Endral Un Pirantha Naal.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        const text = "Happy Birthday, Anjana! 💕";
+        const typingElement = document.getElementById("typing");
+        let index = 0;
+
+        function typeEffect() {
+            if (index < text.length) {
+                typingElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeEffect, 100);
+            }
+        }
+
+        window.onload = typeEffect;
+
+        const bgContainer = document.querySelector(".hearts-bg");
+
+        function createBackgroundHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("bg-heart");
+
+            const hearts = ["💖", "💕", "💗", "💓"];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 4 + 6) + "s";
+
+            bgContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createBackgroundHeart, 100);
+
+        function startCelebration() {
+            const music = document.getElementById("music");
+            music.volume = 0;
+            music.play();
+
+            let fade = setInterval(() => {
+                if (music.volume < 0.6) {
+                    music.volume += 0.05;
+                } else {
+                    clearInterval(fade);
+                }
+            }, 200);
+
+            // Show Gallery Section
+            const gallery = document.getElementById("gallery");
+            gallery.style.display = "block";
+
+            setTimeout(() => {
+                gallery.scrollIntoView({ behavior: "smooth" });
+            }, 200);
+        }
+        function specialMessage() {
+            const specialSection = document.getElementById("special-message");
+            specialSection.style.display = "flex";
+
+            setTimeout(() => {
+                specialSection.scrollIntoView({ behavior: "smooth" });
+                document.getElementById("messageCard").classList.add("show");
+            }, 200);
+        }
+        const cards = document.querySelectorAll('.card');
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
